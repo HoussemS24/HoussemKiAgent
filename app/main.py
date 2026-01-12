@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 import logging
 from typing import AsyncGenerator
 
-from app.api import chat, rag, admin
+from app.api import chat, rag, admin, execute, chat_v2, admin_v2
 from app.core.config import settings
 from app.db.postgres import init_db, close_db
 
@@ -80,6 +80,9 @@ async def health_check():
 app.include_router(chat.router, prefix="/api/v1/chat", tags=["Chat"])
 app.include_router(rag.router, prefix="/api/v1/rag", tags=["RAG"])
 app.include_router(admin.router, prefix="/api/v1/admin", tags=["Admin"])
+app.include_router(execute.router, prefix="/api/v1/execute", tags=["Execute"])
+app.include_router(chat_v2.router, prefix="/api/v2/chat", tags=["Chat V2"])
+app.include_router(admin_v2.router, prefix="/api/v2/admin", tags=["Admin V2"])
 
 
 # Error Handler
